@@ -8,7 +8,7 @@ public class MusicLibrary {
         this.musicLibrary = new HashMap<>();
     }
 
-    public Map<String, Track> getMusicLibrary(){
+    public HashMap<String, Track> getMusicLibrary(){
         return this.musicLibrary;
     }
 
