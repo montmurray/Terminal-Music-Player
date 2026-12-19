@@ -9,33 +9,37 @@ import java.util.*;
 
 public class TrackPlayer {
     private final MusicLibrary trackLibrary = new MusicLibrary();
-    private List<models.Track> arrLibrary = trackLibrary.displayLibrary();
+    private final List<models.Track> arrLibrary = trackLibrary.displayLibrary();
     private models.Track current = arrLibrary.getFirst();
     private MediaPlayer mediaPlayer;
+    public boolean isPlaying = false;
 
+    public void setCurrent(Track t){ this.current = t; }
     public Track getCurrent() {
         return current;
     }
+
 
     public void play() {
         Media playback = new Media(current.getPreviewUrl());
         mediaPlayer = new MediaPlayer(playback);
         mediaPlayer.play();
+        isPlaying = true;
     }
 
     public void pause() {
         if (mediaPlayer != null){
             mediaPlayer.pause();
+            isPlaying = false;
         }
     }
-
 
     public void skip() {
         if (current == arrLibrary.getLast()){
             return;
         }
         int currentIdx = arrLibrary.indexOf(current);
-        current = arrLibrary.get(currentIdx + 1);
+        setCurrent(arrLibrary.get(currentIdx + 1));
         play();
     }
 
@@ -45,7 +49,7 @@ public class TrackPlayer {
         }
         pause();
         int currentIdx = arrLibrary.indexOf(current);
-        current = arrLibrary.get(currentIdx - 1);
+        setCurrent(arrLibrary.get(currentIdx - 1));
         play();
     }
 
@@ -53,7 +57,7 @@ public class TrackPlayer {
         pause();
         Random rand = new Random();
         int randIdx = rand.nextInt(arrLibrary.size());
-        current = arrLibrary.get(randIdx);
+        setCurrent(arrLibrary.get(randIdx));
         play();
     }
 }

@@ -5,9 +5,8 @@ import java.io.*;
 import models.*;
 import controllers.*;
 
-public class LibraryView {
+public class LibraryView extends MusicLibrary {
     private final Scanner in = new Scanner(System.in);
-    MusicLibrary lm = new MusicLibrary();
 
     public void displayMenu(){
         System.out.println("=== MUSIC PLAYER MENU ===");
@@ -31,14 +30,22 @@ public class LibraryView {
         return in.nextLine().trim();
     }
 
-    //choice 2
-    public void displayTrackLibrary(){
+    public void libraryMenu(){
         int trackIdx = 0;
-        for (Track t : lm.displayLibrary()){
+        for (Track t : displayLibrary()){
             System.out.printf("%02d", trackIdx);
             System.out.print(": " + t.getTrackName() + "- " + t.getArtistName() + "\n");
             trackIdx++;
         }
+        System.out.println("What would you like to do?");
+        System.out.println("3- Play library from beginning");
+        System.out.println("4- Play library from some song");
+        System.out.println("5- Play random library song");
+        System.out.println("6- Remove song from library");
+    }
+
+    public void songMenu(){
 
     }
+
 }
