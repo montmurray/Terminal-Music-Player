@@ -14,18 +14,22 @@ public class SearchAPI {
         if (query == null){
             return null;
         }
+        List<Track> trackRes = new ArrayList<>();
+        try {
         Response response = new Search(query)
                 .setAttribute(Attribute.SONG_TERM)
                 .setMedia(Media.MUSIC)
                 .setEntity(Entity.SONG)
                 .setExplicit(true)
-                .setLimit(15)
+                .setLimit(10)
                 .execute();
 
-        List<Track> trackRes = new ArrayList<>();
+
         for (Result result : response.getResults()){
-      trackRes.add(
-          new Track(result.getTrackName(), result.getArtistName(), result.getPreviewUrl()));
+            trackRes.add(new Track(result.getTrackName(), result.getArtistName(), result.getPreviewUrl()));
+        }
+        } catch (Exception e) {
+            System.out.println("Error searching iTunes API: " + e.getMessage());
         }
         return trackRes;
     }

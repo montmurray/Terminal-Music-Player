@@ -1,5 +1,6 @@
 import controllers.SearchAPI;
 import controllers.TrackPlayer;
+import javafx.application.Platform;
 import views.LibraryView;
 import models.*;
 
@@ -7,6 +8,7 @@ void main() {
     LibraryView lv = new LibraryView();
     MusicLibrary ml = new MusicLibrary();
     TrackPlayer tp = new TrackPlayer(ml);
+    Platform.startup(() -> {});
     int selection;
 
     System.out.println("Welcome to the Music Player, select an option from the menu below to begin.");
@@ -19,9 +21,20 @@ void main() {
             String query = lv.promptQuery();
             SearchAPI s = new SearchAPI();
             List<Track> options = s.searchForTrack(query);
+            Track toAdd;
+            int trackIdx = 0;
 
+            for (Track t : options){
+                System.out.printf("%02d", trackIdx);
+                System.out.println(": " + t.getTrackName() + "- " + t.getArtistName());
+                trackIdx++;
+            }
             System.out.println("Which song would you like to add?");
-            ml.addTrack(options.get(lv.getMenuChoice()));
+            toAdd = options.get(lv.getMenuChoice());
+            ml.addTrack(toAdd);
+            if (ml.displayLibrary().contains(toAdd)){
+                System.out.println("Track '" + toAdd.getTrackName() + "' by " + toAdd.getArtistName() + " added.");
+            }
         case 2:
             lv.libraryMenu();
             int menuSelection = lv.getMenuChoice();
@@ -39,11 +52,12 @@ void main() {
                 int songIdx = lv.getMenuChoice();
                 ml.removeTrack(ml.displayLibrary().get(songIdx));
             } else {
-                System.out.print("Invalid menu choice! Going back to main menu.");
-                lv.displayMenu();
+                System.out.println("Invalid menu choice! Please try again.");
+                lv.libraryMenu();
             }
         default:
             System.out.print("Goodbye!");
+            Platform.exit();
             break;
     }
 }

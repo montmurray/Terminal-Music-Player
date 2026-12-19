@@ -33,9 +33,13 @@ public class LibraryView extends MusicLibrary {
     public void libraryMenu(){
         int trackIdx = 0;
         for (Track t : displayLibrary()){
-            System.out.printf("%02d", trackIdx);
-            System.out.print(": " + t.getTrackName() + "- " + t.getArtistName() + "\n");
-            trackIdx++;
+          if (displayLibrary().isEmpty()){
+              System.out.println("Library is empty!");
+              break;
+          }
+          System.out.printf("%02d", trackIdx);
+          System.out.print(": " + t.getTrackName() + "- " + t.getArtistName() + "\n");
+          trackIdx++;
         }
         System.out.println("What would you like to do?");
         System.out.println("3- Play library from beginning");
