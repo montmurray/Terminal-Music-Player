@@ -43,9 +43,6 @@ public class MusicLibrary {
     }
 
     public List<Track> displayLibrary(){
-       if (this.musicLibrary.isEmpty()){
-           return null;
-       }
        return new ArrayList<>(this.musicLibrary.values());
     }
 }

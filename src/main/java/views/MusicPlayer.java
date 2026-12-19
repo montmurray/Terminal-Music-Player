@@ -6,7 +6,7 @@ import models.*;
 void main() {
     LibraryView lv = new LibraryView();
     MusicLibrary ml = new MusicLibrary();
-    TrackPlayer tp = new TrackPlayer();
+    TrackPlayer tp = new TrackPlayer(ml);
     int selection;
 
     System.out.println("Welcome to the Music Player, select an option from the menu below to begin.");

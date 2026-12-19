@@ -8,11 +8,19 @@ import java.util.*;
 
 
 public class TrackPlayer {
-    private final MusicLibrary trackLibrary = new MusicLibrary();
-    private final List<models.Track> arrLibrary = trackLibrary.displayLibrary();
-    private models.Track current = arrLibrary.getFirst();
+    private final MusicLibrary trackLibrary;
+    private List<models.Track> arrLibrary;
+    private models.Track current;
     private MediaPlayer mediaPlayer;
     public boolean isPlaying = false;
+
+    public TrackPlayer(MusicLibrary trackLibrary){
+        this.trackLibrary = trackLibrary;
+        this.arrLibrary = trackLibrary.displayLibrary();
+        if (!arrLibrary.isEmpty()) {
+          this.current = arrLibrary.getFirst();
+        }
+    }
 
     public void setCurrent(Track t){ this.current = t; }
     public Track getCurrent() {
