@@ -52,15 +52,34 @@ void main() {
                         case 3:
                           tp.setCurrent(ml.displayLibrary().getFirst());
                           tp.play();
+                          break;
                         case 4:
                           tp.shuffle();
+                          break;
                         case 5:
                           System.out.println("What track would you like to play?");
                           int songIdx = lv.getMenuChoice();
                           tp.setCurrent(ml.displayLibrary().get(songIdx));
+                          tp.play();
+                          break;
                       }
-                      System.out.println("Track " + tp.getCurrent().getTrackName() + " by " + tp.getCurrent().getArtistName() + " is playing...");
-                      lv.songMenu();
+                      if (tp.getCurrent() != null) {
+                          int songChoice = -1;
+                          while (songChoice != 0) {
+                              System.out.println("Track " + tp.getCurrent().getTrackName() + " by " + tp.getCurrent().getArtistName() + " is playing...");
+                              lv.songMenu();
+                              songChoice = lv.getMenuChoice();
+
+                              switch (songChoice) {
+                                  case 7 -> tp.pause();
+                                  case 8 -> tp.play();
+                                  case 9 -> tp.skip();
+                                  case 10 -> tp.prev();
+                                  case 0 -> {} // Exits this inner loop and returns to the main menu
+                                  default -> System.out.println("Invalid control choice! Please try again.");
+                              }
+                          }
+                      }
                   } else if (menuSelection == 6) {
                   System.out.println("What track would you like to delete?");
                   int songIdx = lv.getMenuChoice();

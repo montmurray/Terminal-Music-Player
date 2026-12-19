@@ -58,8 +58,9 @@ public class LibraryView {
 
     public void songMenu(){
         System.out.println("7- Pause");
-        System.out.println("8- Skip");
-        System.out.println("9- Previous");
+        System.out.println("8- Play");
+        System.out.println("9- Skip");
+        System.out.println("10- Previous");
         System.out.println("0- Exit");
     }
 
