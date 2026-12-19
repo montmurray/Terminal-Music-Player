@@ -47,25 +47,21 @@ void main() {
                       break;
                   }
                 int menuSelection = lv.getMenuChoice();
-                  /* TODO: condense this section into a singular case
-                   */
-                if (menuSelection == 3) {
-                  tp.setCurrent(ml.displayLibrary().getFirst());
-                  tp.play();
-                  System.out.println("Track " + tp.getCurrent().getTrackName() + " by " + tp.getCurrent().getArtistName() + " is playing...");
-                  lv.songMenu();
-                } else if (menuSelection == 4) {
-                  tp.shuffle();
-                  System.out.println("Track " + tp.getCurrent().getTrackName() + " by " + tp.getCurrent().getArtistName() + " is playing...");
-                  lv.songMenu();
-                } else if (menuSelection == 5) {
-                  System.out.println("What track would you like to play?");
-                  int songIdx = lv.getMenuChoice();
-                  tp.setCurrent(ml.displayLibrary().get(songIdx));
-                  tp.play();
-                  System.out.println("Track " + tp.getCurrent().getTrackName() + " by " + tp.getCurrent().getArtistName() + " is playing...");
-                  lv.songMenu();
-                } else if (menuSelection == 6) {
+                  if (menuSelection == 3 || menuSelection == 4 || menuSelection == 5){
+                      switch (menuSelection) {
+                        case 3:
+                          tp.setCurrent(ml.displayLibrary().getFirst());
+                          tp.play();
+                        case 4:
+                          tp.shuffle();
+                        case 5:
+                          System.out.println("What track would you like to play?");
+                          int songIdx = lv.getMenuChoice();
+                          tp.setCurrent(ml.displayLibrary().get(songIdx));
+                      }
+                      System.out.println("Track " + tp.getCurrent().getTrackName() + " by " + tp.getCurrent().getArtistName() + " is playing...");
+                      lv.songMenu();
+                  } else if (menuSelection == 6) {
                   System.out.println("What track would you like to delete?");
                   int songIdx = lv.getMenuChoice();
                   ml.removeTrack(ml.displayLibrary().get(songIdx));
