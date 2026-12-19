@@ -5,8 +5,13 @@ import java.io.*;
 import models.*;
 import controllers.*;
 
-public class LibraryView extends MusicLibrary {
+public class LibraryView {
     private final Scanner in = new Scanner(System.in);
+    private final MusicLibrary ml;
+
+    public LibraryView(MusicLibrary ml) {
+        this.ml = ml;
+    }
 
     public void displayMenu(){
         System.out.println("=== MUSIC PLAYER MENU ===");
@@ -31,25 +36,31 @@ public class LibraryView extends MusicLibrary {
     }
 
     public void libraryMenu(){
+        List<Track> dl = ml.displayLibrary();
+        if (dl.isEmpty()) {
+          System.out.println("Library is empty!");
+          return;
+        }
         int trackIdx = 0;
-        for (Track t : displayLibrary()){
-          if (displayLibrary().isEmpty()){
-              System.out.println("Library is empty!");
-              break;
-          }
+        for (Track t : dl){
           System.out.printf("%02d", trackIdx);
           System.out.print(": " + t.getTrackName() + "- " + t.getArtistName() + "\n");
           trackIdx++;
         }
+
         System.out.println("What would you like to do?");
         System.out.println("3- Play library from beginning");
         System.out.println("4- Play library from some song");
         System.out.println("5- Play random library song");
         System.out.println("6- Remove song from library");
+        System.out.println("0- Exit");
     }
 
     public void songMenu(){
-
+        System.out.println("7- Pause");
+        System.out.println("8- Skip");
+        System.out.println("9- Previous");
+        System.out.println("0- Exit");
     }
 
 }
