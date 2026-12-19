@@ -1,17 +1,16 @@
 package controllers;
 
-import models.*;
 import javafx.scene.media.*;
-import javafx.application.*;
-import java.util.*;
-import java.net.*;
+import models.MusicLibrary;
 import models.Track;
+
+import java.util.*;
 
 
 public class TrackPlayer {
     private final MusicLibrary trackLibrary = new MusicLibrary();
-    private List<Track> arrLibrary = trackLibrary.displayLibrary();
-    private Track current = arrLibrary.getFirst();
+    private List<models.Track> arrLibrary = trackLibrary.displayLibrary();
+    private models.Track current = arrLibrary.getFirst();
     private MediaPlayer mediaPlayer;
 
     public Track getCurrent() {
