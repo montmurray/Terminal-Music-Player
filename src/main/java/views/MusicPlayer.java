@@ -71,10 +71,10 @@ void main() {
                               songChoice = lv.getMenuChoice();
 
                               switch (songChoice) {
-                                  case 7 -> tp.pause();
-                                  case 8 -> tp.play();
-                                  case 9 -> tp.skip();
-                                  case 10 -> tp.prev();
+                                  case 8 -> tp.pause();
+                                  case 9 -> tp.play();
+                                  case 10 -> tp.skip();
+                                  case 11 -> tp.prev();
                                   case 0 -> {
                                       tp.pause();
                                       {}
@@ -88,6 +88,11 @@ void main() {
                   int songIdx = lv.getMenuChoice();
                   ml.removeTrack(ml.displayLibrary().get(songIdx));
                       System.out.println("Track " + tp.getCurrent().getTrackName() + " by " + tp.getCurrent().getArtistName() + " removed.");
+                } else if (menuSelection == 7) {
+                      ml.clearLibrary();
+                      if (ml.displayLibrary().isEmpty()) {
+                        System.out.println("Library cleared.");
+                      }
                 } else {
                   System.out.println("Invalid menu choice! Please try again.");
                 }

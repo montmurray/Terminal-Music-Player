@@ -53,14 +53,15 @@ public class LibraryView {
         System.out.println("4- Play library from some song");
         System.out.println("5- Play random library song");
         System.out.println("6- Remove song from library");
+        System.out.println("7- Clear library");
         System.out.println("0- Exit");
     }
 
     public void songMenu(){
-        System.out.println("7- Pause");
-        System.out.println("8- Play");
-        System.out.println("9- Skip");
-        System.out.println("10- Previous");
+        System.out.println("8- Pause");
+        System.out.println("9- Play");
+        System.out.println("10- Skip");
+        System.out.println("11- Previous");
         System.out.println("0- Exit");
     }
 

@@ -21,7 +21,7 @@ public class SearchAPI {
                 .setMedia(Media.MUSIC)
                 .setEntity(Entity.SONG)
                 .setExplicit(true)
-                .setLimit(10)
+                .setLimit(20)
                 .execute();
 
 
