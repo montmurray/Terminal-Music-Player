@@ -75,7 +75,7 @@ void main() {
                                   case 8 -> tp.play();
                                   case 9 -> tp.skip();
                                   case 10 -> tp.prev();
-                                  case 0 -> {} // Exits this inner loop and returns to the main menu
+                                  case 0 -> {}
                                   default -> System.out.println("Invalid control choice! Please try again.");
                               }
                           }

@@ -1,7 +1,9 @@
 package controllers;
 
+import javafx.application.Platform;
 import javafx.scene.media.*;
 import models.MusicLibrary;
+import javafx.application.Platform;
 import models.Track;
 
 import java.util.*;
@@ -29,6 +31,7 @@ public class TrackPlayer {
 
 
     public void play() {
+        Platform.startup(() -> {});
         Media playback = new Media(current.getPreviewUrl());
         mediaPlayer = new MediaPlayer(playback);
         mediaPlayer.play();
