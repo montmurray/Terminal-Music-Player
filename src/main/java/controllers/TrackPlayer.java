@@ -24,6 +24,10 @@ public class TrackPlayer {
         }
     }
 
+    private void refreshLibrary() {
+        this.arrLibrary = trackLibrary.displayLibrary();
+    }
+
     public void setCurrent(Track t){ this.current = t; }
     public Track getCurrent() {
         return current;
@@ -31,8 +35,11 @@ public class TrackPlayer {
 
 
     public void play() {
-        Platform.startup(() -> {});
         Media playback = new Media(current.getPreviewUrl());
+        if (mediaPlayer != null){
+            mediaPlayer.stop();
+            mediaPlayer.dispose();
+        }
         mediaPlayer = new MediaPlayer(playback);
         mediaPlayer.play();
         isPlaying = true;
@@ -46,6 +53,7 @@ public class TrackPlayer {
     }
 
     public void skip() {
+        refreshLibrary();
         if (current == arrLibrary.getLast()){
             return;
         }
@@ -55,19 +63,19 @@ public class TrackPlayer {
     }
 
     public void prev(){
+        refreshLibrary();
         if (current == arrLibrary.getFirst()){
             return;
         }
-        pause();
         int currentIdx = arrLibrary.indexOf(current);
         setCurrent(arrLibrary.get(currentIdx - 1));
         play();
     }
 
     public void shuffle(){
-        pause();
+        refreshLibrary();
         Random rand = new Random();
-        int randIdx = rand.nextInt(arrLibrary.size());
+        int randIdx = rand.nextInt(0, arrLibrary.size());
         setCurrent(arrLibrary.get(randIdx));
         play();
     }

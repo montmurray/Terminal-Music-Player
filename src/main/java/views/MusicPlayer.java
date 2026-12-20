@@ -53,10 +53,10 @@ void main() {
                           tp.setCurrent(ml.displayLibrary().getFirst());
                           tp.play();
                           break;
-                        case 4:
+                        case 5:
                           tp.shuffle();
                           break;
-                        case 5:
+                        case 4:
                           System.out.println("What track would you like to play?");
                           int songIdx = lv.getMenuChoice();
                           tp.setCurrent(ml.displayLibrary().get(songIdx));
@@ -75,7 +75,10 @@ void main() {
                                   case 8 -> tp.play();
                                   case 9 -> tp.skip();
                                   case 10 -> tp.prev();
-                                  case 0 -> {}
+                                  case 0 -> {
+                                      tp.pause();
+                                      {}
+                                  }
                                   default -> System.out.println("Invalid control choice! Please try again.");
                               }
                           }
@@ -84,6 +87,7 @@ void main() {
                   System.out.println("What track would you like to delete?");
                   int songIdx = lv.getMenuChoice();
                   ml.removeTrack(ml.displayLibrary().get(songIdx));
+                      System.out.println("Track " + tp.getCurrent().getTrackName() + " by " + tp.getCurrent().getArtistName() + " removed.");
                 } else {
                   System.out.println("Invalid menu choice! Please try again.");
                 }
