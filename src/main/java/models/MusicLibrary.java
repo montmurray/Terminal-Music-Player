@@ -8,10 +8,6 @@ public class MusicLibrary {
         this.musicLibrary = new HashMap<>();
     }
 
-    public HashMap<String, Track> getMusicLibrary(){
-        return this.musicLibrary;
-    }
-
     public String setKey(Track track){
         return track.getTrackName() + " - " + track.getArtistName();
     }
@@ -39,7 +35,7 @@ public class MusicLibrary {
 
 
     public void clearLibrary(){
-        if (this.musicLibrary.isEmpty()){;
+        if (this.musicLibrary.isEmpty()){
             return;
         }
         this.musicLibrary.clear();
