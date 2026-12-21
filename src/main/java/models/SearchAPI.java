@@ -1,12 +1,11 @@
-package controllers;
+package models;
 
 import java.util.*;
-import java.net.*;
+
 import be.ceau.itunesapi.*;
 import be.ceau.itunesapi.request.*;
 import be.ceau.itunesapi.request.search.*;
 import be.ceau.itunesapi.response.*;
-import models.Track;
 
 public class SearchAPI {
 

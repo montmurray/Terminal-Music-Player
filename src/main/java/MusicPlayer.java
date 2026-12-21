@@ -1,4 +1,4 @@
-import controllers.SearchAPI;
+import models.SearchAPI;
 import controllers.TrackPlayer;
 import javafx.application.Platform;
 import views.LibraryView;

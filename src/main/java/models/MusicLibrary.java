@@ -26,6 +26,8 @@ public class MusicLibrary {
         }
     }
 
+    /*
+    * don't remember why i added this, probably before i decided to make everything index-based, but ill use it at some point.
     public Track findTrack(String trackName, String artistName){
         String key = trackName + " - " + artistName;
         if (!this.musicLibrary.containsKey(key)){
@@ -33,6 +35,7 @@ public class MusicLibrary {
         }
         return this.musicLibrary.get(key);
     }
+     */
 
 
     public void clearLibrary(){
