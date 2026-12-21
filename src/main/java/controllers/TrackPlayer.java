@@ -1,9 +1,7 @@
 package controllers;
 
-import javafx.application.Platform;
 import javafx.scene.media.*;
 import models.MusicLibrary;
-import javafx.application.Platform;
 import models.Track;
 
 import java.util.*;
@@ -55,7 +53,7 @@ public class TrackPlayer {
     public void skip() {
         refreshLibrary();
         if (current == arrLibrary.getLast()){
-            return;
+            setCurrent(arrLibrary.getFirst());
         }
         int currentIdx = arrLibrary.indexOf(current);
         setCurrent(arrLibrary.get(currentIdx + 1));
@@ -65,7 +63,7 @@ public class TrackPlayer {
     public void prev(){
         refreshLibrary();
         if (current == arrLibrary.getFirst()){
-            return;
+            setCurrent(arrLibrary.getLast());
         }
         int currentIdx = arrLibrary.indexOf(current);
         setCurrent(arrLibrary.get(currentIdx - 1));

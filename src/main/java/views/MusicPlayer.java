@@ -34,10 +34,12 @@ void main() {
                   trackIdx++;
                 }
                 System.out.println("Which song would you like to add? Or input -1 to go back to the main menu.");
-                if (lv.getMenuChoice() == -1){
-                    break;
+                int idxToAdd = lv.getMenuChoice();
+                if (idxToAdd == -1){
+                  break;
                 }
-                toAdd = options.get(lv.getMenuChoice());
+                toAdd = options.get(idxToAdd);
+
                 ml.addTrack(toAdd);
                 if (ml.displayLibrary().contains(toAdd)) {
                   System.out.println(
