@@ -41,21 +41,21 @@ void main() {
                 toAdd = options.get(idxToAdd);
 
                 ml.addTrack(toAdd);
-                if (ml.displayLibrary().contains(toAdd)) {
+                if (ml.getArrayLibrary().contains(toAdd)) {
                   System.out.println(
                       "Track '" + toAdd.getTrackName() + "' by " + toAdd.getArtistName() + " added.");
                 }
                 break;
               case 2:
                 lv.libraryMenu();
-                  if (ml.displayLibrary().isEmpty()) {
+                  if (ml.getArrayLibrary().isEmpty()) {
                       break;
                   }
                 int menuSelection = lv.getMenuChoice();
                   if (menuSelection == 3 || menuSelection == 4 || menuSelection == 5){
                       switch (menuSelection) {
                         case 3:
-                          tp.setCurrent(ml.displayLibrary().getFirst());
+                          tp.setCurrent(ml.getArrayLibrary().getFirst());
                           tp.play();
                           break;
                         case 5:
@@ -64,7 +64,7 @@ void main() {
                         case 4:
                           System.out.println("What track would you like to play?");
                           int songIdx = lv.getMenuChoice();
-                          tp.setCurrent(ml.displayLibrary().get(songIdx));
+                          tp.setCurrent(ml.getArrayLibrary().get(songIdx));
                           tp.play();
                           break;
                       }
@@ -96,12 +96,12 @@ void main() {
                   } else if (menuSelection == 6) {
                   System.out.println("What track would you like to delete?");
                   int songIdx = lv.getMenuChoice();
-                  Track toRemove = ml.displayLibrary().get(songIdx);
+                  Track toRemove = ml.getArrayLibrary().get(songIdx);
                   ml.removeTrack(toRemove);
                       System.out.println("Track " + toRemove.getTrackName() + " by " + toRemove.getArtistName() + " removed.");
                 } else if (menuSelection == 7) {
                       ml.clearLibrary();
-                      if (ml.displayLibrary().isEmpty()) {
+                      if (ml.getArrayLibrary().isEmpty()) {
                         System.out.println("Library cleared.");
                       }
                 } else {

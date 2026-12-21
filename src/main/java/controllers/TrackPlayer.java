@@ -16,14 +16,14 @@ public class TrackPlayer {
 
     public TrackPlayer(MusicLibrary trackLibrary){
         this.trackLibrary = trackLibrary;
-        this.arrLibrary = trackLibrary.displayLibrary();
+        this.arrLibrary = trackLibrary.getArrayLibrary();
         if (!arrLibrary.isEmpty()) {
           this.current = arrLibrary.getFirst();
         }
     }
 
     private void refreshLibrary() {
-        this.arrLibrary = trackLibrary.displayLibrary();
+        this.arrLibrary = trackLibrary.getArrayLibrary();
     }
 
     public void setCurrent(Track t){ this.current = t; }

@@ -1,9 +1,8 @@
 package views;
 
 import java.util.*;
-import java.io.*;
+
 import models.*;
-import controllers.*;
 
 public class LibraryView {
     private final Scanner in = new Scanner(System.in);
@@ -36,7 +35,7 @@ public class LibraryView {
     }
 
     public void libraryMenu(){
-        List<Track> dl = ml.displayLibrary();
+        List<Track> dl = ml.getArrayLibrary();
         if (dl.isEmpty()) {
           System.out.println("Library is empty!");
           return;

@@ -41,7 +41,7 @@ public class MusicLibrary {
         this.musicLibrary.clear();
     }
 
-    public List<Track> displayLibrary(){
+    public List<Track> getArrayLibrary(){
        return new ArrayList<>(this.musicLibrary.values());
     }
 
