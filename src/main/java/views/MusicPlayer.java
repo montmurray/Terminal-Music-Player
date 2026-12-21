@@ -96,8 +96,9 @@ void main() {
                   } else if (menuSelection == 6) {
                   System.out.println("What track would you like to delete?");
                   int songIdx = lv.getMenuChoice();
-                  ml.removeTrack(ml.displayLibrary().get(songIdx));
-                      System.out.println("Track " + tp.getCurrent().getTrackName() + " by " + tp.getCurrent().getArtistName() + " removed.");
+                  Track toRemove = ml.displayLibrary().get(songIdx);
+                  ml.removeTrack(toRemove);
+                      System.out.println("Track " + toRemove.getTrackName() + " by " + toRemove.getArtistName() + " removed.");
                 } else if (menuSelection == 7) {
                       ml.clearLibrary();
                       if (ml.displayLibrary().isEmpty()) {
