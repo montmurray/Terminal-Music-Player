@@ -48,7 +48,7 @@ public class LibraryView {
           trackIdx++;
         }
 
-        System.out.println("What would you like to do?");
+        System.out.println("\nWhat would you like to do?");
         System.out.println("3- Play library from beginning");
         System.out.println("4- Play library from some song");
         System.out.println("5- Play random library song");

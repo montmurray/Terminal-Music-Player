@@ -54,9 +54,10 @@ public class TrackPlayer {
         refreshLibrary();
         if (current == arrLibrary.getLast()){
             setCurrent(arrLibrary.getFirst());
+        } else {
+          int currentIdx = arrLibrary.indexOf(current);
+          setCurrent(arrLibrary.get(currentIdx + 1));
         }
-        int currentIdx = arrLibrary.indexOf(current);
-        setCurrent(arrLibrary.get(currentIdx + 1));
         play();
     }
 
@@ -64,9 +65,10 @@ public class TrackPlayer {
         refreshLibrary();
         if (current == arrLibrary.getFirst()){
             setCurrent(arrLibrary.getLast());
+        } else {
+          int currentIdx = arrLibrary.indexOf(current);
+          setCurrent(arrLibrary.get(currentIdx - 1));
         }
-        int currentIdx = arrLibrary.indexOf(current);
-        setCurrent(arrLibrary.get(currentIdx - 1));
         play();
     }
 

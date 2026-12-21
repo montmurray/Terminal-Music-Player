@@ -33,7 +33,7 @@ void main() {
                   System.out.println(": " + t.getTrackName() + "- " + t.getArtistName());
                   trackIdx++;
                 }
-                System.out.println("Which song would you like to add? Or input -1 to go back to the main menu.");
+                System.out.println("\nWhich song would you like to add? Or input -1 to go back to the main menu.");
                 int idxToAdd = lv.getMenuChoice();
                 if (idxToAdd == -1){
                   break;
@@ -71,7 +71,12 @@ void main() {
                       if (tp.getCurrent() != null) {
                           int songChoice = -1;
                           while (songChoice != 0) {
-                              System.out.println("Track " + tp.getCurrent().getTrackName() + " by " + tp.getCurrent().getArtistName() + " is playing...");
+                              System.out.print("Track '" + tp.getCurrent().getTrackName() + "' by " + tp.getCurrent().getArtistName());
+                              if (tp.isPlaying){
+                                  System.out.println(" is playing...");
+                              } else {
+                                  System.out.println(" paused.");
+                              }
                               lv.songMenu();
                               songChoice = lv.getMenuChoice();
 
