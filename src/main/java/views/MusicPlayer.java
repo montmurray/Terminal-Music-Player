@@ -33,7 +33,10 @@ void main() {
                   System.out.println(": " + t.getTrackName() + "- " + t.getArtistName());
                   trackIdx++;
                 }
-                System.out.println("Which song would you like to add?");
+                System.out.println("Which song would you like to add? Or input -1 to go back to the main menu.");
+                if (lv.getMenuChoice() == -1){
+                    break;
+                }
                 toAdd = options.get(lv.getMenuChoice());
                 ml.addTrack(toAdd);
                 if (ml.displayLibrary().contains(toAdd)) {
